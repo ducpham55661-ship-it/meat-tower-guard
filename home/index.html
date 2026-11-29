@@ -722,7 +722,7 @@ const BOSS = [['bossF1', 'Butcher Boss', 'Autumn Plains', 'Summons a pack of sha
 const BSA = {"boss": "213/285", "e2d": "257/299", "e3d": "294/299", "e4d": "277/299", "e5d": "258/299", "e6d": "274/299", "e7d": "267/299"};
 const PETS = ['wolf', 'hawk', 'pig', 'fluff', 'mint', 'ember', 'puff', 'nimbus', 'frost', 'chesty', 'shroom', 'lumi'];
 // ----- marquee
-{ const t = ['23 heroes', '20 worlds', '5 elements', 'Boss gates', 'Hero shards', '12 pets', 'Rare golden heroes', '192 levels', 'Endless mode', 'No download'].map(x => `<span>${x.toUpperCase()}</span><i>✦</i>`).join(''); $('#mq').innerHTML = t + t + t + t; }
+{ const t = ['23 heroes', '20 worlds', '5 elements', 'Boss gates', 'Hero shards', '12+ pets', 'Rare golden heroes', '192 levels', 'Endless mode', 'No download'].map(x => `<span>${x.toUpperCase()}</span><i>✦</i>`).join(''); $('#mq').innerHTML = t + t + t + t; }
 // ----- nav + sticky cta
 { const nav = $('#nav'), st = $('#stick'), hero = $('#hero'), go = $('#go'); const f = () => { const y = scrollY; nav.classList.toggle('on', y > 40); const past = y > hero.offsetHeight * .7, end = go.getBoundingClientRect().top < innerHeight * .6; st.classList.toggle('on', past && !end); }; addEventListener('scroll', f, { passive: true }); f(); }
 // ----- reveal
