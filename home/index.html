@@ -875,9 +875,10 @@ if (!RM) { const arm = h => { if (h.classList.contains('go')) setTimeout(() => h
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ----- cảnh chơi thật ở How it plays: chỉ chạy khi đang nằm trong khung nhìn
-{ const vs = $$('.hv'), cn = navigator.connection, lite = RM || (cn && (cn.saveData || /2g|3g/.test(cn.effectiveType || '')));
+{ const vs = $$('.hv'), cn = navigator.connection, ua = navigator.userAgent, inapp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Zalo|Line\/|MicroMessenger|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|Messenger/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua)), lite = RM || inapp || (cn && (cn.saveData || /2g|3g/.test(cn.effectiveType || '')));
+  vs.forEach(v => v.setAttribute('webkit-playsinline', '')); // trình duyệt trong app (Facebook, Zalo...) bắt video ra toàn màn: không tự phát ở đó
   if (!lite && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const q = v.play(); if (q && q.catch) q.catch(() => { }); } else v.pause(); }), { threshold: .35 }); vs.forEach(v => io.observe(v)); }
-  else vs.forEach(v => { v.controls = true; }); }
+  else if (!inapp) vs.forEach(v => { v.controls = true; }); }
 // ----- hào quang thật: lần lượt qua 6 bậc
 { const t = $('#tier'); if (t) { const im = t.querySelector('img'), lb = t.querySelector('b'), dots = [...t.querySelectorAll('.tdots i')], T = [['ROOKIE', '#ffffff'], ['BRONZE', '#ffd34d'], ['SILVER', '#5fd0ff'], ['GOLD', '#c58bff'], ['LEGEND', '#ff7a3c'], ['MYTHIC', '#ff4fd8']]; let k = 0; T.forEach((_, i) => { const p = new Image(); p.src = 'img/hq-' + i + '.webp'; });
     const set = i => { k = i; im.src = 'img/hq-' + i + '.webp'; lb.textContent = T[i][0]; t.style.setProperty('--tc', T[i][1]); dots.forEach((d, j) => d.classList.toggle('on', j <= i)); t.classList.remove('pp'); void t.offsetWidth; t.classList.add('pp'); };
