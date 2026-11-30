@@ -371,7 +371,7 @@ function pop(x, z, y, txt, col = '#fff', s = 1) { for (const f of fx) if (f.k ==
 function puff(x, z, y, col, n = 6, v = 3) { for (let i = 0; i < n && fx.length < 160; i++) fx.push({ k: 'puff', x, z, y, col, t: 0, d: rnd(.35, .6), vx: rnd(-v, v), vz: rnd(-v, v) * .6, vy: rnd(1, v + 1), r: rnd(.08, .2) }); }
 function fly(img, a, b, h, d, done) { fx.push({ k: 'fly', img, x: a.x, z: a.z, y: a.y, to: b, h, t: 0, d, done }); }
 function unwall(q) { for (const t of [H, H2]) for (const ax of ['x', 'z']) { const bb = ax === 'x' ? 'z' : 'x', sg = q[ax] > 0 ? 1 : -1; if (Math.abs(Math.abs(q[ax]) - t) < .8 && Math.abs(q[bb]) > 1.05 && Math.abs(q[bb]) < t + .6) q[ax] = sg * (t + (Math.abs(q[ax]) >= t ? .95 : -.95)); } return q; }
-function drop(x, z, n) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), d = rnd(.3, n > 8 ? 2.4 : 1.2); const q = { x: x + Math.cos(a) * d, z: z + Math.sin(a) * d }; solid(q, .6); unwall(q); drops.push({ x, z, y: .6, tx: q.x, tz: q.z, t: 0, life: 80, lock: .3, taken: 0 }); } }
+function drop(x, z, n) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), d = rnd(.3, n > 8 ? 2.4 : 1.2); const q = { x: x + Math.cos(a) * d, z: z + Math.sin(a) * d }; solid(q, .6); unwall(q); q.x = clamp(q.x, -MAP + 1.3, MAP - 1.3); q.z = clamp(q.z, -MAP + 1.3, MAP - 1.3); drops.push({ x, z, y: .6, tx: q.x, tz: q.z, t: 0, life: 80, lock: .3, taken: 0 }); } }
 // ---------- monsters ----------
 const SK = { 2: { grub: 'e2a', dash: 'e2b', horn: 'e2c', boss: 'e2d' }, 3: { grub: 'e3a', dash: 'e3b', horn: 'e3c', boss: 'e3d' }, 4: { grub: 'e4a', dash: 'e4b', horn: 'e4c', boss: 'e4d' }, 5: { grub: 'e5a', dash: 'e5b', horn: 'e5c', boss: 'e5d' }, 6: { grub: 'e6a', dash: 'e6b', horn: 'e6c', boss: 'e6d' }, 7: { grub: 'e7a', dash: 'e7b', horn: 'e7c', boss: 'e7d' } };
 for (let c = 8; c <= 20; c++) if (ASSETS['e' + c + 'aF1'] && ASSETS['e' + c + 'dF1']) SK[c] = { grub: 'e' + c + 'a', dash: ASSETS['e' + c + 'bF1'] ? 'e' + c + 'b' : 'e' + c + 'a', horn: ASSETS['e' + c + 'cF1'] ? 'e' + c + 'c' : 'e' + c + 'a', boss: 'e' + c + 'd' };
@@ -474,7 +474,7 @@ function walk(o, tx, tz, v, dt) {
   return hyp(tx - o.x, tz - o.z);
 }
 // ---------- hero ----------
-function spill(n) { for (let i = 0; i < n && hero.stack.length; i++) { hero.stack.pop(); drops.push({ x: hero.x, z: hero.z, y: 2, tx: hero.x + rnd(-1.7, 1.7), tz: hero.z + rnd(-1.7, 1.7), t: 0, life: 60, lock: 1, taken: 0, sp: 1 }); } }
+function spill(n) { for (let i = 0; i < n && hero.stack.length; i++) { hero.stack.pop(); drops.push({ x: hero.x, z: hero.z, y: 2, tx: clamp(hero.x + rnd(-1.7, 1.7), -MAP + 1.3, MAP - 1.3), tz: clamp(hero.z + rnd(-1.7, 1.7), -MAP + 1.3, MAP - 1.3), t: 0, life: 60, lock: 1, taken: 0, sp: 1 }); } }
 function hitHero(d) {
   if (hero.dead > 0) return; if (HP.taunt) d *= .65; d *= st.elH || 1; hero.hp -= d; hero.noHit = 0; hero.flash = .12; st.shake = Math.max(st.shake, .14); (sfx('hurt', .8, .25) || snd(120, .1, 'sawtooth', .06, 70));
   if (hero.stack.length > 3) { spill(1); pop(hero.x, hero.z, 3, 'Whoa!', '#ffb09a'); }
