@@ -197,7 +197,7 @@ const I18N = (() => {
     MO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATT });
   }
   // 3/12: ban web tai chu dich rieng tung tieng (D[x] === 1) cho tep chinh nhe, vao game nhanh
-  if (D[lang] === 1) { D[lang] = null; try { fetch('p/l-' + lang + '.json?v=bb45b53c').then(r => r.json()).then(j => { D[lang] = j; setup(); if (document.body) start(); }).catch(() => { }); } catch (e) { } }
+  if (D[lang] === 1) { D[lang] = null; try { fetch('p/l-' + lang + '.json?v=bcc38b50').then(r => r.json()).then(j => { D[lang] = j; setup(); if (document.body) start(); }).catch(() => { }); } catch (e) { } }
   setup();
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
   function set(l) {
